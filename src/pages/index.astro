@@ -21,7 +21,7 @@ import Base from '../layouts/Base.astro';
       <div class="thought-grid">
         <details class="thought"><summary><span class="note-topic">01 / 研究</span><span class="thought-title">先弄清问题从哪里来</span><span class="note-teaser">好看的结果，得经得起追问。</span></summary><p>有时一个模型已经能跑，我还是会回头检查：这真的是场景里的问题吗？数据有没有撑住这些假设？我希望答案能从现实出发，也能回到现实接受检验。</p></details>
         <details class="thought"><summary><span class="note-topic">02 / 和 AI 一起做事</span><span class="thought-title">快一点，也要看得清</span><span class="note-teaser">代码跑通之后，我还想知道它回答了什么。</span></summary><p>AI 帮我更快地尝试想法，也让我更需要自己把关。写下目标、核对模型和代码、重看结果的适用范围，是我还在练习的功课。</p></details>
-        <details class="thought"><summary><span class="note-topic">03 / 学习</span><span class="thought-title">让不同的知识碰一碰</span><span class="note-teaser">一个小例子，也会改变理解问题的方式。</span></summary><p>学需求预测时，我从“销量是多少”走到“缺货时销量还能代表需求吗”。这样的转弯让我喜欢继续学，也提醒我把新方法带到别的场景时，要先检查原来的假设。</p></details>
+        <details class="thought"><summary><span class="note-topic">03 / 学习</span><span class="thought-title">让不同的知识碰一碰</span><span class="note-teaser">换一个角度，常能看到新的问题。</span></summary><p>学习预测和优化时，我常发现一个方法离开原来的场景，很多默认条件就需要重新检查。这样的转弯让我愿意继续探索，也提醒我别急着给问题套上熟悉的答案。</p></details>
       </div>
     </section>
 
@@ -36,14 +36,6 @@ import Base from '../layouts/Base.astro';
         </div>
         <figure class="project-visual"><img src="/images/compute-energy-cartoon.png" alt="卡通服务器与风车、光伏板和储能电池组成的算电协同场景" width="1254" height="1254" loading="lazy" decoding="async" /></figure>
       </article>
-    </section>
-
-    <section class="personal-section" id="small-discovery" aria-labelledby="discovery-title">
-      <div class="personal-heading"><h2 id="discovery-title">一个让我记住的小例子</h2><span>来自需求预测学习</span></div>
-      <div class="discovery-card">
-        <div><p class="note-topic">预测之后，还要做决定</p><h3>周五下单，该看哪一天的需求？</h3><p>最开始我容易盯着下单那天。后来才意识到，订单要在到货后服务需求：如果周六才到，就该看周六。周末卖得更好时，差这一天可能就差很多。</p><label class="arrival-control" for="arrival-delay">换一个到货时间看看<select id="arrival-delay"><option value="0">当天到货</option><option value="1" selected>第二天到货</option><option value="2">第三天到货</option></select></label><p class="demo-caption">这里只展示日期怎样对齐，不计算实际订货量。</p></div>
-        <div class="arrival-example" aria-live="polite" aria-atomic="true"><div class="arrival-route"><div><span>下单</span><strong>周五</strong></div><span class="route-arrow" aria-hidden="true">→</span><div class="arrival-target"><span>到货</span><strong id="arrival-day">周六</strong></div></div><p id="arrival-explanation">这笔订单要服务周六，因此对应周六的需求预测。</p><span class="discovery-takeaway">订单什么时候到，就看哪一天。</span></div>
-      </div>
     </section>
 
     <section class="personal-section" aria-labelledby="personality-title">
@@ -68,20 +60,6 @@ import Base from '../layouts/Base.astro';
   </div>
 </Base>
 
-<script>
-  const arrivalSelect = document.querySelector<HTMLSelectElement>('#arrival-delay');
-  const arrivalDay = document.querySelector<HTMLElement>('#arrival-day');
-  const arrivalExplanation = document.querySelector<HTMLElement>('#arrival-explanation');
-  if (arrivalSelect && arrivalDay && arrivalExplanation) {
-    const days = ['周五', '周六', '周日'];
-    arrivalSelect.addEventListener('change', () => {
-      const day = days[Number(arrivalSelect.value)];
-      if (!day) return;
-      arrivalDay.textContent = day;
-      arrivalExplanation.textContent = `这笔订单要服务${day}，因此对应${day}的需求预测。`;
-    });
-  }
-</script>
 
 <style>
   .personal-page { width: 58%; max-width: none; }
@@ -131,25 +109,7 @@ import Base from '../layouts/Base.astro';
   .thought-title { display: block; color: var(--ink-strong); font-size: var(--step-1); font-weight: 600; line-height: 1.5; margin-bottom: var(--space-s); }
   .note-teaser { display: block; color: var(--ink-muted); font-size: var(--text-ui); line-height: 1.8; }
   .thought p { font-size: var(--text-ui); margin: var(--space-s) 0 0; }
-  .discovery-card { display: grid; grid-template-columns: minmax(0,1.1fr) minmax(0,.9fr); gap: var(--space-l); align-items: center; padding: var(--space-m); border: 1px solid #d4e2e8; border-radius: 8px; background: rgba(237,244,247,.82); }
-  .discovery-card p { margin: 0 0 var(--space-s); }
-  .discovery-card .note-topic { margin-bottom: var(--space-s); }
-  .arrival-control { display: flex; flex-wrap: wrap; gap: var(--space-xs); align-items: center; font-size: var(--text-ui); }
-  select { min-width: 9em; max-width: 100%; padding: .5em .75em; border: 1px solid #a9c3cf; border-radius: 6px; background: #f9fcfd; color: var(--ink-strong); font: inherit; }
-  select:focus-visible { outline: 3px solid #126577; outline-offset: 3px; }
-  .discovery-card .demo-caption { color: var(--ink-muted); font-size: var(--step--1); margin: var(--space-s) 0 0; }
-  .arrival-example { text-align: center; min-width: 0; }
-  .arrival-route { display: flex; justify-content: center; align-items: center; gap: var(--space-s); margin-bottom: var(--space-m); }
-  .arrival-route>div { display: grid; gap: var(--space-xs); padding: var(--space-s) var(--space-m); background: #f5f9fb; border: 1px solid #d4e2e8; border-radius: 8px; }
-  .arrival-route span { font-size: var(--text-ui); color: var(--ink-muted); }
-  .arrival-route strong { font-size: var(--step-2); color: var(--ink-strong); }
-  .arrival-route .arrival-target { background: #dceef0; border-color: #b8d8dc; }
-  .arrival-example p { font-size: var(--text-ui); }
-  .discovery-takeaway { display: block; color: var(--accent); font-size: var(--text-ui); font-weight: 600; }
-  .learning-trail { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: var(--space-m); }
-  .learning-trail li { padding: 0 0 0 var(--space-s); border-left: 2px solid #b6d1da; min-width: 0; }
-  .learning-trail p { margin: 0 0 var(--space-s); font-size: var(--text-ui); }
-  @media(max-width:1100px) { .thought-grid,.learning-trail,.discovery-card { grid-template-columns: minmax(0,1fr); } .thought summary { padding-right: var(--space-m); padding-bottom: 0; } .thought summary::after { bottom: auto; top: 0; } }
+  @media(max-width:1100px) { .thought-grid { grid-template-columns: minmax(0,1fr); } .thought summary { padding-right: var(--space-m); padding-bottom: 0; } .thought summary::after { bottom: auto; top: 0; } }
   @media(max-width:1100px) {
     .project-note { grid-template-columns: minmax(0,1fr); }
     .project-visual img { max-width: 16rem; }
@@ -158,7 +118,6 @@ import Base from '../layouts/Base.astro';
     .personal-page { width: calc(100% - 36px); }
   }
   @media(max-width:670px) {
-    .arrival-route>div { padding: var(--space-xs) var(--space-s); }
     .intro { padding: var(--space-xl) 0; }
     .now-list>div { grid-template-columns: minmax(0,1fr); gap: var(--space-2xs); padding: var(--space-xs) 0; }
   }
