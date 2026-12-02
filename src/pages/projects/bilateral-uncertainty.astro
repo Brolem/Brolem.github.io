@@ -1,16 +1,15 @@
 ---
 import Base from '../../layouts/Base.astro';
 ---
-<Base title="双侧不确定性下的算电协同优化 · Chen LM" description="算电协同研究进展：多目标滚动调度、2024 年连续回放、不确定性来源对照及结果边界。2026 年 11 月更新。">
+<Base title="让计算任务与能源更好地配合 · Chen LM" description="一段算电协同研究经历：从问题出发，看看任务、风光与储能如何在连续运行中相互影响。">
   <article class="case wrap">
-    <a class="back-link" href="/#work">← 返回当前项目</a>
-    <div class="case-header"><p class="eyebrow">RESEARCH CASE / UPDATED 2026-11-09</p><h1>双侧不确定性下的<br /><span>算电协同优化</span></h1><p class="case-lead">当计算任务和风光出力都有不确定性时，怎样在控制购电成本的同时，让柔性任务及时完成，并保持跨日调度可行？</p><div class="case-meta"><div><span>对象</span><strong>计算任务 · 能源 · 储能</strong></div><div><span>方法</span><strong>双阶段随机规划 · 滚动执行</strong></div><div><span>进展</span><strong>连续回放与来源消融已完成</strong></div></div></div>
+    <a class="back-link" href="/#work">← 返回首页</a>
+    <div class="case-header"><p class="eyebrow">一段正在继续的研究 · 2026.12 更新</p><h1>让计算任务与能源<br /><span>更好地配合</span></h1><p class="case-lead">数据中心里的任务有截止时间，风和太阳却不会照着计划发电。我想知道：怎样安排任务、储能和购电，既顾及费用，也让任务按时完成？</p><div class="case-meta"><div><span>我关心的事</span><strong>费用 · 任务及时性 · 连续运行</strong></div><div><span>目前的方式</span><strong>先计划一天，再带着真实状态往前走</strong></div></div></div>
     <div class="case-content">
-      <section><span class="case-step">01 / QUESTION</span><div><h2>将费用与任务及时性一起检验</h2><p>使用 48 小时计划、首 24 小时真实执行的滚动框架。当前日任务和物理决策跨场景共享，次日允许按场景补救；未完成任务、储能电量和上一小时购电状态传入下一天。模型比较期望购电费与柔性任务及时性代理，真实回放再核对费用、原 TaskID 的完成延迟及期限约束。</p></div></section>
-      <section><span class="case-step">02 / EVIDENCE</span><div><h2>连续运行揭示了什么</h2><p>在同一条 2024 年评价轨迹上，双侧联合场景的七档权衡参数中，四档完成 504 小时及全部 10,034 个真实 TaskID，三档在后续滚动日出现已证明的不可行。完整档位显示费用与 Batch、Training 完成延迟之间的经验取舍；失败档位的前缀费用不参加完整周期排名。</p><div class="case-table"><div><strong>不确定性来源对照</strong><p>确定性、仅任务随机、仅风光随机、双侧联合四种输入，在两个固定权衡点各完成一条 504 小时回放。双侧方法改变了费用和任务延迟，但并非每项指标的最优者。</p></div><div><strong>跨日状态</strong><p>除了当日费用，还观察任务余额、临期工作量、储能状态与购电变化。一个首日看似可行的方案，仍需在后续真实任务与约束下接受检验。</p></div></div></div></section>
-      <section><span class="case-step">03 / METHOD</span><div><h2>结果如何得到</h2><p>任务侧使用完整 TaskID 历史日场景，风光侧使用成对的 24 小时日前误差轨迹；联合模型使用两侧场景组合。规划中的未来任务不计入真实执行账本。对照在相同任务与能源实际输入下独立滚动，每条策略继承自己的状态。</p><p>同一权衡参数在不同场景集合中会生成各自的约束阈值，因此对照是固定样本下的描述性比较，不能把费用差直接解释成纯粹的信息价值。</p></div></section>
-      <section><span class="case-step">04 / LEARNING</span><div><h2>研究中的判断</h2><p>我正在把数据来源、物理约束、场景概率、求解状态和真实账本逐层核对。近期也在研究储能与购电爬坡约束的结构作用，以及能否在保留决策质量的前提下减少联合场景的求解负担；这些后续试验在完成和复核前不写成结论。</p></div></section>
-      <section><span class="case-step">05 / BOUNDARIES</span><div><h2>证据边界</h2><p>任务与能源数据是合成配对，2024 评价窗口此前已接触，不能称为严格盲测。上述 504 小时来自单条历史回放，不能推出一般可行概率、生产环境节省或在线部署效果；规划期望指标也不能与真实完成延迟混称严格 Pareto 前沿。</p><p class="repository-visibility">研究仓库暂未公开。本页为截至 2026 年 11 月 9 日的阶段性摘要。</p></div></section>
+      <section><span class="case-step">从哪里开始</span><div><h2>把“看起来可行”放到第二天检验</h2><p>最初吸引我的是一个朴素的疑问：如果今天安排得不错，明天又来了新任务，电池和未完成的任务还会允许同样的安排吗？我用一个向前看 48 小时、先执行 24 小时的框架，每天根据真实发生的事重新计划。任务原来的截止时间不会因为进入新的一天就被抹掉。</p></div></section>
+      <section><span class="case-step">看到了什么</span><div><h2>顺利完成与中途失败，都有信息</h2><p>目前的主实验在同一条 2024 年历史轨迹上比较了九种费用与及时性取舍：六种完成了 504 小时，三种在后续滚动中被证明不可行。我也比较过只考虑任务、只考虑风光，以及同时考虑两边不确定性的安排。它们各有得失，联合考虑并不会自动成为费用最低的选择。</p><div class="case-table"><div><strong>我会看什么</strong><p>除了电费，也看真实任务什么时候完成，以及未完成任务、电池电量和购电状态如何传到下一天。</p></div><div><strong>还想弄清什么</strong><p>能否用更少的代表场景保留有用的决策信息，以及换一个能源或容量条件时，观察到的取舍还是否成立。</p></div></div></div></section>
+      <section><span class="case-step">我的收获</span><div><h2>一个结果背后，还有许多需要核对的地方</h2><p>这段研究让我学着把数据、约束、代码和实验记录接起来。一个策略跑通了，我会问它用了什么信息；一个策略失败了，我会找最先被触碰的限制。越来越多时候，重新检查假设比急着换一个更复杂的方法有用。</p></div></section>
+      <section><span class="case-step">我能说到哪里</span><div><h2>这些结论有自己的范围</h2><p>任务和能源数据是合成配对，2024 年轨迹也已经参与过研发，因此这些回放属于特定条件下的回顾性分析。它们帮助我理解费用、任务及时性和可行性之间的关系，不能代表未来任意任务都能顺利完成，也不能当作实际部署的节省承诺。</p><p class="repository-visibility">研究代码仓库暂未公开。这里是截至 2026 年 12 月 2 日核对的项目介绍。</p></div></section>
     </div>
   </article>
 </Base>
