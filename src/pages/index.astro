@@ -1,56 +1,47 @@
 ---
 import Base from '../layouts/Base.astro';
 ---
-<Base title="Chen LM · 个人主页" description="控制科学与工程硕士在读，关注运筹优化、预测与决策、算电协同；记录研究进展与实习方向。">
+<Base title="Chen LM · 个人主页" description="你好，我是 Chen LM。记录算电协同研究、需求预测学习，以及我怎样理解问题、与人合作。">
   <div class="personal-page wrap">
     <section class="intro" id="about" aria-labelledby="intro-title">
-      <p class="intro-label">一点关于我</p>
+      <p class="intro-label">很高兴你来到这里</p>
       <h1 id="intro-title">你好，我是 <span>Chen LM.</span></h1>
-      <p class="intro-lead">从数据与约束出发，研究预测如何进入实际决策。</p>
+      <p class="intro-lead">我喜欢把一个问题想明白，再慢慢把它做出来。</p>
       <div class="intro-copy">
-        <p>控制科学与工程硕士在读。近期研究计算任务与新能源不确定性下的算电协同，也在学习需求预测与运筹优化，关注模型在连续运行中能否兑现任务期限。</p>
-        <p>遇到一个问题，我通常想先弄明白它为什么成立，再试着把它做出来。我喜欢清楚的解释、简洁的实现，也愿意在发现问题时调整方向。</p>
+        <p>我在读控制科学与工程硕士。最近研究计算任务和新能源怎样更好地配合，也在学习预测与优化。吸引我的不只是算法本身，而是它能否帮人做出更稳妥的选择。</p>
+        <p>做项目时，我常会停下来问：数据真的说明了这件事吗？模型里看起来可行的安排，到了下一天还能成立吗？这些问题有时让进度慢一点，却也让我更清楚自己在做什么。</p>
       </div>
-      <p class="intro-update">最近更新 · <time datetime="2026-11-09">2026.11.09</time> · 更新研究进展与实习方向</p>
-      <div class="intro-links"><a href="/resume/">我的简历 ↗</a><a href="https://github.com/Brolem" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="#notes">读读最近的想法 ↓</a><a href="#work">最近在做什么 ↓</a></div>
+      <p class="intro-update">最近更新 · <time datetime="2026-12-02">2026.12.02</time> · 把这里写得更像一次自我介绍</p>
+      <div class="intro-links"><a href="#work">看看我在做什么 ↓</a><a href="#notes">读读我的想法 ↓</a><a href="/resume/">公开版简历 ↗</a><a href="https://github.com/Brolem" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
     </section>
 
     <section class="personal-section" id="notes" aria-labelledby="notes-title">
-      <div class="personal-heading"><h2 id="notes-title">最近在想什么</h2><span>2026 年 10 月 · 点击展开</span></div>
-      <p class="section-intro">一些从研究里长出来的想法。还在变化，也值得先记下来。</p>
+      <div class="personal-heading"><h2 id="notes-title">这段时间，我常想的三件事</h2><span>点开读一读</span></div>
+      <p class="section-intro">它们还在变化。我想把思考的过程也留在这里。</p>
       <div class="thought-grid">
-        <details class="thought"><summary><span class="note-topic">01 / 问题与方法</span><span class="thought-title">先确认问题，再挑选方法</span><span class="note-teaser">“问题不是创造出来的，是发现的。”</span></summary><p>做研究让我越来越在意：这个问题在现实里存在吗？支撑它的数据，真的能体现它的机制吗？</p><p>比起先选一个复杂算法，我希望先看清场景里的矛盾，再决定怎样建模。让数据来检验想法，而不是为了证明想法去安排数据。</p></details>
-        <details class="thought"><summary><span class="note-topic">02 / 我和 AI</span><span class="thought-title">执行越快，越需要判断方向</span><span class="note-teaser">会运行的代码，不等于走对了路。</span></summary><p>AI 能帮我写代码、跑实验，但一个复杂项目里，文字、模型、代码与实验很容易逐渐不一致。</p><p>我正在学习把“做得快”和“判断得对”分开：先想清楚要验证什么，再让 AI 执行；结果出来后，重新检查它究竟回答了什么。</p></details>
-        <details class="thought"><summary><span class="note-topic">03 / 学习的意义</span><span class="thought-title">暂时用不到的知识，也有价值</span><span class="note-teaser">别的领域，可能藏着理解问题的新角度。</span></summary><p>原本以为与眼前任务无关的知识，在研究中也可能派上用场。不同领域的概念，有时能帮我发现以前没注意到的问题。</p><p>我想继续保留这种好奇心，同时多问一步：相似的方法换到新场景，原来的假设还成立吗？</p></details>
+        <details class="thought"><summary><span class="note-topic">01 / 研究</span><span class="thought-title">先弄清问题从哪里来</span><span class="note-teaser">好看的结果，得经得起追问。</span></summary><p>有时一个模型已经能跑，我还是会回头检查：这真的是场景里的问题吗？数据有没有撑住这些假设？我希望答案能从现实出发，也能回到现实接受检验。</p></details>
+        <details class="thought"><summary><span class="note-topic">02 / 和 AI 一起做事</span><span class="thought-title">快一点，也要看得清</span><span class="note-teaser">代码跑通之后，我还想知道它回答了什么。</span></summary><p>AI 帮我更快地尝试想法，也让我更需要自己把关。写下目标、核对模型和代码、重看结果的适用范围，是我还在练习的功课。</p></details>
+        <details class="thought"><summary><span class="note-topic">03 / 学习</span><span class="thought-title">让不同的知识碰一碰</span><span class="note-teaser">一个小例子，也会改变理解问题的方式。</span></summary><p>学需求预测时，我从“销量是多少”走到“缺货时销量还能代表需求吗”。这样的转弯让我喜欢继续学，也提醒我把新方法带到别的场景时，要先检查原来的假设。</p></details>
       </div>
     </section>
 
-    <section class="personal-section" aria-labelledby="now-title">
-      <div class="personal-heading"><h2 id="now-title">最近在学什么</h2><span>持续积累中</span></div>
-      <dl class="now-list">
-        <div><dt>数据与预测</dt><dd>练习用 Python 整理数据，理解预测结果怎样服务于实际决策。</dd></div>
-        <div><dt>建模与优化</dt><dd>结合项目学习数学建模和随机规划，试着解释清楚每一个假设。</dd></div>
-        <div><dt>把想法做出来</dt><dd>使用 AI 辅助编码与学习，通过小实验检验想法，也补齐自己的基础。</dd></div>
-      </dl>
-    </section>
-
     <section class="personal-section" id="work" aria-labelledby="work-title">
-      <div class="personal-heading"><h2 id="work-title">最近在做的事</h2><span>研究中 · 阶段性结果</span></div>
+      <div class="personal-heading"><h2 id="work-title">最近在做什么</h2><span>算电协同研究</span></div>
       <article class="project-note">
         <div class="project-copy">
-        <h3>算电协同：让计算任务与能源更好地配合</h3>
-        <p>电力供应和计算需求都不完全确定，如何安排任务、储能和购电？这是我目前在研究的问题，也是学习数据分析和优化方法的实践场。</p>
-        <p class="project-progress">已完成 2024 年连续 504 小时的部分策略回放及双侧不确定性来源对照。不同策略有费用与任务延迟的取舍，也有在后续滚动日被证明不可行的档位；结论仅限当前数据与评价协议。</p>
-        <a class="note-link" href="/projects/bilateral-uncertainty/">看看项目进展 ↗</a>
+          <h3>让计算任务和能源配合得更好</h3>
+          <p>想象一个数据中心：任务有截止时间，风和太阳却不会按计划发电。什么时候运行任务，什么时候用储能或向电网购电？这就是我正在研究的问题。</p>
+          <p class="project-progress">我把不同安排放进连续多天的模拟运行里看。有的顺利完成，有的在后面的日子遇到约束冲突。比起只挑一个漂亮的费用数字，我更想弄清这些差别为什么出现。</p>
+          <a class="note-link" href="/projects/bilateral-uncertainty/">看看这段研究经历 ↗</a>
         </div>
         <figure class="project-visual"><img src="/images/compute-energy-cartoon.png" alt="卡通服务器与风车、光伏板和储能电池组成的算电协同场景" width="1254" height="1254" loading="lazy" decoding="async" /></figure>
       </article>
     </section>
 
     <section class="personal-section" id="small-discovery" aria-labelledby="discovery-title">
-      <div class="personal-heading"><h2 id="discovery-title">一个小发现</h2><span>来自需求预测学习</span></div>
+      <div class="personal-heading"><h2 id="discovery-title">一个让我记住的小例子</h2><span>来自需求预测学习</span></div>
       <div class="discovery-card">
-        <div><p class="note-topic">预测之后，还要做决策</p><h3>周五下单，该看哪一天的需求？</h3><p>我在学习补货时发现，预测得准还不够，预测的日期也要与到货时间对上。周末需求更高时，一天的错位就可能改变决策。</p><label class="arrival-control" for="arrival-delay">换一个到货时间看看<select id="arrival-delay"><option value="0">当天到货</option><option value="1" selected>第二天到货</option><option value="2">第三天到货</option></select></label><p class="demo-caption">简化的学习示例：只说明日期对应关系，不计算实际订货量。</p></div>
+        <div><p class="note-topic">预测之后，还要做决定</p><h3>周五下单，该看哪一天的需求？</h3><p>最开始我容易盯着下单那天。后来才意识到，订单要在到货后服务需求：如果周六才到，就该看周六。周末卖得更好时，差这一天可能就差很多。</p><label class="arrival-control" for="arrival-delay">换一个到货时间看看<select id="arrival-delay"><option value="0">当天到货</option><option value="1" selected>第二天到货</option><option value="2">第三天到货</option></select></label><p class="demo-caption">这里只展示日期怎样对齐，不计算实际订货量。</p></div>
         <div class="arrival-example" aria-live="polite" aria-atomic="true"><div class="arrival-route"><div><span>下单</span><strong>周五</strong></div><span class="route-arrow" aria-hidden="true">→</span><div class="arrival-target"><span>到货</span><strong id="arrival-day">周六</strong></div></div><p id="arrival-explanation">这笔订单要服务周六，因此对应周六的需求预测。</p><span class="discovery-takeaway">订单什么时候到，就看哪一天。</span></div>
       </div>
     </section>
@@ -58,9 +49,8 @@ import Base from '../layouts/Base.astro';
     <section class="personal-section" aria-labelledby="personality-title">
       <div class="personal-heading"><h2 id="personality-title">和我一起做事</h2></div>
       <div class="working-copy">
-        <p><strong>我会多问一句“为什么”。</strong>比起只得到答案，我更希望理解过程，知道哪些地方还不确定。</p>
-        <p><strong>我偏好简单、清楚。</strong>把问题说清楚，先验证一个小想法，再决定要不要做得更复杂。</p>
-        <p><strong>我也在学习把节奏放稳。</strong>用 AI 加快尝试，同时给理解细节和复核结果留出时间。</p>
+        <p>我喜欢先把问题讲清楚，也愿意在别人指出漏洞时回头改。一个想法能用简单的方式试，就先小范围试；结果和预期不一样，也值得认真记录。</p>
+        <p>我还在学习怎样更好地安排节奏：借助 AI 处理重复工作，把更多精力留给理解、讨论和复核。期待和愿意认真交流、一起把事情做扎实的人合作。</p>
       </div>
       <details class="personality-details">
         <summary>更多了解：Big Five 性格测评</summary>
@@ -70,15 +60,9 @@ import Base from '../layouts/Base.astro';
       </details>
     </section>
 
-    <section class="personal-section" aria-labelledby="trail-title">
-      <div class="personal-heading"><h2 id="trail-title">一路上的小尝试</h2><span>积累中，不是完成清单</span></div>
-      <ol class="learning-trail"><li><span class="note-topic">从数据开始</span><h3>从销量，想到需求</h3><p>学习预测与补货，也开始留意库存、缺货和时间错位怎样影响看到的数据。</p><a class="note-link" href="#small-discovery">看看这个小例子 ↑</a></li><li><span class="note-topic">走进真实约束</span><h3>从模型，回到任务</h3><p>在算电协同中学习：一个看起来可行的总量方案，还需要接受具体任务和期限的检验。</p><a class="note-link" href="/projects/bilateral-uncertainty/">研究里的尝试 ↗</a></li><li><span class="note-topic">也做一点表达</span><h3>把学习，整理成一个主页</h3><p>反复调整这里的内容和排版，希望它既能说明我在做什么，也能留下想法变化的过程。</p><a class="note-link" href="#notes">回到最近的想法 ↑</a></li></ol>
-    </section>
-
     <section class="personal-section next-note" aria-labelledby="next-title">
       <h2 id="next-title">接下来</h2>
-      <p>继续核对模型假设、实验协议和连续滚动结果，同时准备运筹优化、决策智能与调度算法相关实习面试。希望把问题定义、Python 实现和结果解释连接起来。</p>
-      <p>目前关注数据分析与策略优化，也对能源数字化、算力资源和成本分析感兴趣；不把自己限定在单一行业。</p>
+      <p>继续做研究，也准备运筹优化、决策智能与调度算法相关的实习。能源数字化、算力资源和成本分析都让我感兴趣；我希望在真实项目中多学一些，也把自己已经想明白的东西认真做好。</p>
       <a class="note-link" href="/resume/">查看公开版简历 ↗</a>
     </section>
   </div>
